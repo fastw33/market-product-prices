@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import market_ocr, products
+from app.core.auth import auth_http_middleware
 from app.core.config import get_settings
 from app.core.database import check_connection
 
@@ -23,6 +24,8 @@ app.add_middleware(
     allow_methods=settings.cors_allow_methods,
     allow_headers=settings.cors_allow_headers,
 )
+
+app.middleware("http")(auth_http_middleware)
 
 app.include_router(market_ocr.router, prefix="/api")
 app.include_router(products.router, prefix="/api")

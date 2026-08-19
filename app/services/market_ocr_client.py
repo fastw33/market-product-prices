@@ -13,13 +13,18 @@ def extract_market_cards(files: list[dict]) -> dict:
     settings = get_settings()
     boundary = f"----market-ocr-{uuid.uuid4().hex}"
     body = _build_multipart_body(boundary, files)
+    headers = {
+        "Content-Type": f"multipart/form-data; boundary={boundary}",
+        "Content-Length": str(len(body)),
+    }
+    internal_key = (settings.ocr_worker_internal_service_key or settings.internal_service_key or "").strip()
+    if internal_key:
+        headers["X-Internal-Service-Key"] = internal_key
+
     request = urllib.request.Request(
         f"{settings.ocr_worker_url.rstrip('/')}/extract/lme-market-card",
         data=body,
-        headers={
-            "Content-Type": f"multipart/form-data; boundary={boundary}",
-            "Content-Length": str(len(body)),
-        },
+        headers=headers,
         method="POST",
     )
 

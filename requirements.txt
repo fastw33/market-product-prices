@@ -4,3 +4,4 @@ python-multipart==0.0.20
 python-dotenv==1.1.1
 pydantic==2.11.7
 PyMySQL==1.1.1
+PyJWT==2.10.1
